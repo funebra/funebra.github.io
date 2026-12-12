@@ -887,6 +887,24 @@ function stopAnimate(){
     function gear(){ if(ca <= 322){ ca += 2; cz = ca; } setTimeout(gear,200); } gear();
     function osc1(){ if(ca === 323){ if(cb > 1) cb -= 1; cz = cb; } if(cb === 1){ cb = 324; ca = 1; } setTimeout(osc1,200);} osc1();
 
+    // Geometry98 phases in degrees. Share one clock so ez stays at twice uz.
+    (() => {
+      if (globalThis.funebraUETimer != null) return;
+      let tick = 0;
+      globalThis.uz = globalThis.ez = 0;
+      function gearUE() {
+        const end = Number(document.getElementById('stpEnd')?.value);
+        if (Number.isSafeInteger(end) && end > 0) {
+          tick %= end;
+          globalThis.uz = 360 * tick / end;
+          globalThis.ez = 360 * ((2 * tick) % end) / end;
+          tick = (tick + 1) % end;
+        }
+        globalThis.funebraUETimer = setTimeout(gearUE, 20);
+      }
+      gearUE();
+    })();
+
     let bod = '';
     let ofcircle = 0;
     function printit(){
