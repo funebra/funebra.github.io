@@ -1,6 +1,7 @@
-/* LS110600 — two registries
+/* LS110600 — book addresses
    Construction: BN-BOOK-ROOT + four children
    Projection:   BN-NEURON-HUNTERS (gateway view of the root)
+   Chapters:     independently addressable constructions related to the core
 */
 (function (root) {
   function rec(obj) { return Object.freeze(obj); }
@@ -77,16 +78,38 @@
     })
   });
 
-  const SOURCE = rec(Object.assign({}, CONSTRUCTION, PROJECTION));
+  // Keep the original root and all four of its relations unchanged.
+  const CHAPTERS = rec({
+    "BN-ORGANISATION": rec({
+      id: "BN-ORGANISATION",
+      kind: "chapter",
+      title: "ORGANISATION — Beyond Peace",
+      author: "Peter M. Lugha",
+      date: "2026-12-26",
+      sourcePoint: "BN103",
+      version: "va0001",
+      player: "./chapters/organisation.html",
+      nativeFile: "./chapters/ORGANISATION.va0001",
+      evidence: "interactive-dialogue",
+      evidenceStatus: "OPEN",
+      verifiedUfoClaim: false,
+      projection: "Two hundred smiles. How many have to move for both sides to be equal?",
+      relations: rec(["BN-BIO-TECH", "BN-QUEST-EXISTENCE", "BN-BOOK-ROOT"])
+    })
+  });
+
+  const SOURCE = rec(Object.assign({}, CONSTRUCTION, PROJECTION, CHAPTERS));
 
   root.FunebraBookSource = {
     CONSTRUCTION: CONSTRUCTION,
     PROJECTION: PROJECTION,
+    CHAPTERS: CHAPTERS,
     SOURCE: SOURCE,
     get: function (id) { return SOURCE[id] || null; },
     ids: Object.freeze(Object.keys(SOURCE)),
     constructionIds: Object.freeze(Object.keys(CONSTRUCTION)),
     projectionIds: Object.freeze(Object.keys(PROJECTION)),
+    chapterIds: Object.freeze(Object.keys(CHAPTERS)),
     rootId: "BN-BOOK-ROOT",
     gatewayId: "BN-NEURON-HUNTERS"
   };

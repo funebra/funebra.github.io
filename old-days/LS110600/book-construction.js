@@ -20,6 +20,14 @@
       });
     }
     const kids = src.get("BN-BOOK-ROOT").relations;
+    // Chapters have their own reading order below the four-node map.
+    const chapter = src.chapterIds.indexOf(id);
+    if (chapter !== -1) {
+      return Object.freeze({
+        x: CX, y: CY + R + (chapter + 1) * 80, z: 0,
+        tau: kids.length + chapter + 1, assigned: true, derived: true
+      });
+    }
     const i = kids.indexOf(id);
     const t = i < 0 ? index : i;
     const n = kids.length || total || 4;
@@ -63,11 +71,12 @@
     Object.freeze({ slot: 4, action: "enter", target: "BN-BIO-TECH", label: "boundary" }),
     Object.freeze({ slot: 5, action: "enter", target: "BN-LIFE-DEATH", label: "axis" }),
     Object.freeze({ slot: 6, action: "enter", target: "BN-QUEST-EXISTENCE", label: "purpose" }),
-    Object.freeze({ slot: 7, action: "end", target: null, label: "end" })
+    Object.freeze({ slot: 7, action: "enter", target: "BN-ORGANISATION", label: "organisation" }),
+    Object.freeze({ slot: 8, action: "end", target: null, label: "end" })
   ]);
 
   function protocolOf(slot) {
-    return PROTOCOL[slot] || PROTOCOL[7];
+    return PROTOCOL[slot] || PROTOCOL[PROTOCOL.length - 1];
   }
 
   function project(id) {
