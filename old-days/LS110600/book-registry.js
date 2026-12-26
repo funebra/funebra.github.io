@@ -1,7 +1,7 @@
 /* LS110600 — book addresses
    Construction: BN-BOOK-ROOT + four children
    Projection:   BN-NEURON-HUNTERS (gateway view of the root)
-   Chapters:     independently addressable constructions related to the core
+   Chapters:     versioned v components mounted by LS110600 on its own pScreen
 */
 (function (root) {
   function rec(obj) { return Object.freeze(obj); }
@@ -88,7 +88,8 @@
       date: "2026-12-26",
       sourcePoint: "BN103",
       version: "va0001",
-      player: "./chapters/organisation.html",
+      engine: "LS110600",
+      pointEnd: 600,
       nativeFile: "./chapters/ORGANISATION.va0001",
       evidence: "interactive-dialogue",
       evidenceStatus: "OPEN",

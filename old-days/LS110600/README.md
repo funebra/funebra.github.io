@@ -1,38 +1,25 @@
-# LS110600 — intended state
+# LS110600 · The Book of the Seed of Knowledge
 
-| URL | Role |
-| --- | --- |
-| [book.html](https://funebra.github.io/old-days/LS110600/book.html) | constructed book |
-| [ORGANISATION — Beyond Peace](https://funebra.github.io/old-days/LS110600/book.html#BN-ORGANISATION) | interactive chapter · BN103 · va0001 |
-| [index.html](https://funebra.github.io/old-days/LS110600/) | legacy point engine |
+[Open LS110600](https://funebra.github.io/old-days/LS110600/) and select a chapter under the engine controls. The [book map](https://funebra.github.io/old-days/LS110600/book.html) links to the same engine addresses.
 
-Engine must not stamp the manifesto into `astory` cells (that duplication / overflow is not the book).
+## A v chapter belongs to its engine version
 
-```
-BN-BOOK-ROOT
-├── projection → BN-NEURON-HUNTERS
-├── relation   → BN-UFO
-├── relation   → BN-BIO-TECH
-├── axis       → BN-LIFE-DEATH
-└── purpose    → BN-QUEST-EXISTENCE
-```
+LS110600 supplies pScreen, the BN addresses, pControl, navigation and the animation clock. Each chapter provides a construction for that host. The engine selects a registered address, loads the corresponding v file and lends it the original BN nodes. Returning to the story restores their attributes, children and positions, the control values and the previous story step. The definition editor stays available.
 
-Protocol start: `stepo[2]` → `BN-BOOK-ROOT`  
-inquiry: OPEN · verified UFO claim: NONE
+The book map keeps the four relations of BN-BOOK-ROOT. BN-NEURON-HUNTERS is its gateway projection. The UFO inquiry remains open with no verified claim. The map uses slots 1–6 for these addresses. The engine keeps its original story slots 1–4, starting at stepo[2]. Both use the same chapter slots from 7 onwards.
 
-## ORGANISATION — Beyond Peace
+## [ORGANISATION — Beyond Peace](https://funebra.github.io/old-days/LS110600/#BN-ORGANISATION)
 
 Peter M. Lugha, in dialogue with ChatGPT · 26 December 2026
 
-The chapter opens with 102 smiles on one side and 98 on the other. Try moving
-one, two or four. Follow BN101 and BN102, then see how the original Danish
-statement at BN103 led to a conversation about work, AI and a possible 2028.
+Choose **ORGANISATION** or use `swich(7)` in the engine. The 15 scenes follow 102 smiles on the left and 98 on the right. Try moving one, two or four. Follow BN101 and BN102 across the gap, then inspect Peter’s original Danish statement in BN103. BN0 marks the origin and BN600 carries the dialogue.
 
-`BN-ORGANISATION` is a chapter construction related to the biology–technology
-boundary and the quest for existence. It has a separate address in `CHAPTERS`.
-The original root has its four relations and the gateway remains a projection.
-Slots 0–6 are unchanged. `stepo[7]` enters the chapter and `stepo[8]` ends the tape.
+[ORGANISATION.va0001](chapters/ORGANISATION.va0001) is the source. It uses LS110600’s BN0–BN600. **Save v** includes locally added lines. A saved copy from this edition can be pasted into the LS110600 definition editor and run with **Change**. Existing book and chapter bookmarks lead to the engine.
 
-The [player](chapters/organisation.html) contains the [Geometry98 source](chapters/ORGANISATION.va0001)
-and runs offline. Keep the two copies in sync. The published edition has 15
-scenes. A reader's added lines stay local and can be exported using **Save v**.
+## Adding a chapter
+
+1. Append a record to CHAPTERS in book-registry.js. Keep its stable ID, engine, version, nativeFile, pointEnd and relations together. Append in reading order so published slots stay stable.
+2. Place the construction in chapters/ and call window.LS110600.register with the ID, version and a builder. The builder receives the shared pScreen, BN array, abort signal and play/stop methods. Return paint, pause, resume and destroy methods. The optional source record populates the corresponding controls.
+3. Check direct entry by hash, stepo selection, pause, return, re-entry and refresh. Read the chapter on both wide and narrow screens. Confirm that the original tape and control values survive the round trip.
+
+The registry supplies chapter links and protocol slots automatically. Only registered, same-origin v paths load. A retired HTML address may forward to an engine address.

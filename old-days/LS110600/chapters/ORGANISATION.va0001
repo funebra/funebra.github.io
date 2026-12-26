@@ -1,23 +1,14 @@
 /*
-  FUNEBRA™  ·  ORGANISATION  /  Beyond peace  ·  va0001
+  FUNEBRA™  ·  LS110600  /  ORGANISATION  ·  Beyond peace  ·  va0001
   Peter M. Lugha, pLabs Entertainment  /  dialogue with ChatGPT
-  Geometry98 · 26 December 2026 · A question about 2028
-  On pScreen, choose 1, 2 or 4. Two amber points fly right. Pause stops the loop.
-  Install via toolz > Advanced > AutoExe > oDef > Change with PaintV..X idle.
-  Keep a copy of the definition editor text before replacing it. Restore
-  puts the original pScreen children back. This file never writes to oDef.
-  No network requests, microphone, feed, account, model or external libraries.
-  BN0 is the origin. BN103 carries the Danish source. BN600 carries the voice.
-  299 + 299 BN points follow a sequence of paired geometric constructions.
+  26 December 2026 · A question about 2028
+  stepo[7] · BN0 is the origin. BN103 carries the Danish source.
+  BN600 carries the voice. The remaining 299 + 299 BN points form the artwork.
 */
-;(function organisation(g, additions) {
+window.LS110600.register('BN-ORGANISATION', 'va0001', function organisation(host, additions) {
   'use strict';
-  const d=g.document, by=id=>d.getElementById(id);
-  const K='FUNEBRA_ORGANISATION_VA0001', FILE='ORGANISATION.va0001';
-  const screen=by('pScreen'), reader=screen?.getAttribute('data-organisation-player')==='va0001';
-  if(!screen) throw Error(FILE+' requires the Geometry98 pScreen.');
-  const bn=Array.from({length:601},(_,i)=>by('bn'+i));
-  if(bn.some(b=>!b||!screen.contains(b)))throw Error('Missing native BN0–BN600. No changes were made.');
+  const g=window, d=g.document, FILE='ORGANISATION.va0001';
+  const {pScreen:screen,bn}=host;
   const raw='Bande roller og relaterede handlinger til at være overtaget af Funebra™ kunstig intelligence i løbet af år 2028';
   const source=Object.freeze({
     date:'2026-12-26',targetYear:2028,id:'bn103',steps:103,x:-360,y:-280,
@@ -83,7 +74,7 @@
     reflection:['Reflection','Eftertanke'],answer:['Reply','Svar'],vision:['Imagined scene','Tænkt scene'],added:['Added line','Tilføjet linje']
   };
   const labels=[
-    ['Source','Kilde'],['Save v','Gem v'],['Restore','Gendan'],['Add a line','Tilføj linje'],
+    ['Source','Kilde'],['Save v','Gem v'],['Return','Tilbage'],['Add a line','Tilføj linje'],
     ['Previous line','Forrige linje'],['Play','Afspil'],['Next line','Næste linje'],['Pause','Pause'],
     ['A line from our conversation','En linje fra samtalen'],['Close','Luk'],['Speaker','Navn'],
     ['Line','Replik'],['Geometry','Geometri'],['Add to scene','Tilføj til scenen'],
@@ -108,7 +99,7 @@
     const name=input[0].trim(), words=input[1].trim();
     return name&&words&&name.length<=42&&words.length<=180?[name,words,input[2]]:null;
   }
-  const embedded=additions.map(cleanLine).filter(Boolean);
+  const embedded=(additions||[]).map(cleanLine).filter(Boolean);
   const equalPath=(side,j)=>{
     const dest=base('smiles',side,j);
     if(!side&&(j===100||j===101)){
@@ -121,7 +112,7 @@
   };
   const cacheKey='plabs.organisation.20261226.va0001.lines';
   let local=[], saved=false;
-  if(reader) try {
+  if(!additions) try {
     const cache=JSON.parse(g.localStorage.getItem(cacheKey)||'[]');
     if(Array.isArray(cache)) local=cache.map(cleanLine).filter(Boolean);
   } catch{}
@@ -134,16 +125,17 @@
   }
   function persist(){
     saved=false;
-    if(reader)try{g.localStorage.setItem(cacheKey,JSON.stringify(local));saved=true}catch{}
+    if(!additions)try{g.localStorage.setItem(cacheKey,JSON.stringify(local));saved=true}catch{}
   }
   // Export only data passed through JSON, including when a pasted line contains markup.
   function exportSource(){
-    const pre='/* FUNEBRA™ · ORGANISATION.va0001 · Geometry98 · 26.12.2026\n   Install via oDef > Change with PaintV..X idle. Restore returns the previous scene. */\n';
+    const pre="/* LS110600 · ORGANISATION.va0001 · Load in oDef with Change. */\n";
     const data=JSON.stringify(lines()).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-    return pre+';('+organisation.toString()+')(window,'+data+');\n';
+    return pre+"window.LS110600.register('BN-ORGANISATION','va0001',"+organisation.toString()+
+      ");\nwindow.LS110600.open('BN-ORGANISATION',"+data+");\n";
   }
   const tau=Math.PI*2,cos=Math.cos,sin=Math.sin,pi=Math.PI;
-  const px=v=>v+'px', mix=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+  const mix=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
   // Four spatial scores. +x right, +y down on pScreen, +z toward the viewer.
   // The paths are original curves in a 1040 × 420 construction.
   const W=1040,H=420,CX=W/2,CY=H/2;
@@ -237,7 +229,7 @@
 
   const css=`
   #org-v{--cream:#fbf4e3;--dim:#a4b7b9;--a:#ffbb74;--b:#6fe1d5;--edge:#b9dddc35;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif;
-    position:absolute;box-sizing:border-box;isolation:isolate;z-index:901;overflow:hidden;container-type:size;text-align:left;letter-spacing:normal;text-shadow:none;
+    position:relative;width:100%;height:100%;box-sizing:border-box;isolation:isolate;overflow:hidden;container-type:size;text-align:left;letter-spacing:normal;text-shadow:none;
     color:var(--cream);font:400 16px/1.3 var(--sans);color-scheme:dark;
     background:radial-gradient(ellipse at 32% 42%,#39221950,transparent 36%),radial-gradient(ellipse at 68% 42%,#0d494c40,transparent 36%),linear-gradient(180deg,#0b1319,#070f14 75%,#0c1419)}
   #org-v *{box-sizing:border-box}
@@ -263,7 +255,7 @@
   #org-v .ov-menu .ov-source:before{content:'';border-radius:50%;width:7px;height:7px;background:#1ec51e;box-shadow:0 0 9px #26cc265c}
   #org-v .ov-menu .ov-lang{font:600 12px var(--mono);padding-inline:7px!important}
   #org-v .ov-lang i{font-weight:400;font-style:normal;color:#829599}
-  #org-v .ov-menu .ov-save,#org-v .ov-add,#org-v .ov-back{border-color:#b9dddc57}
+  #org-v .ov-menu .ov-save,#org-v .ov-add{border-color:#b9dddc57}
   #org-v .ov-head{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;text-align:center;padding:clamp(10px,2.4cqh,36px) 2cqw 0;z-index:1}
   #org-v .ov-eyebrow,#org-v .ov-sign,#org-v .ov-meta{font:500 clamp(10px,min(1.05cqw,1.65cqh),14px)/1.35 var(--mono);letter-spacing:.21em;text-transform:uppercase}
   #org-v .ov-eyebrow{display:flex;align-items:center;gap:14px;color:#b4c6c6}
@@ -339,8 +331,7 @@
   }
   @container (max-width:640px) {
     #org-v .ov-menu .ov-save{width:34px;padding:0!important}
-    #org-v .ov-save span,#org-v .ov-back span{display:none}
-    #org-v .ov-menu .ov-back{padding:0!important;width:34px}
+    #org-v .ov-save span{display:none}
     #org-v .ov-top{gap:2px}
     #org-v .ov-top button{padding-inline:6px!important}
     #org-v .ov-brand{font-size:12px;letter-spacing:.07em}
@@ -391,22 +382,15 @@
   `;
 
 
-  const existing=g[K];
-  if(existing?.file===FILE&&typeof existing.destroy==='function')existing.destroy();
-  if(by('org-v')||g[K]) throw Error('A different scene is using this name.');
-  // The actual BN nodes move into this scene, then return to the same positions.
-  // Placeholders preserve sibling order, child objects and their original listeners.
-  const snapshot=bn.map(el=>({el,style:el.getAttribute('style'),cls:el.getAttribute('class'),
-    title:el.getAttribute('title'),lang:el.getAttribute('lang'),hidden:el.getAttribute('hidden'),aria:el.getAttribute('aria-hidden'),pos:d.createComment(''),children:[...el.childNodes]}));
-  const root=make('section','',null);root.id='org-v';root.setAttribute('aria-label','FUNEBRA™ · ORGANISATION · va0001');
-  const controller=new AbortController();
-  const on=(t,event,fn)=>t.addEventListener(event,fn,{signal:controller.signal});
+  // The host lends its BN nodes and restores their earlier state on exit.
+  const root=make('section','',null);root.id='org-v';root.tabIndex=0;root.setAttribute('aria-label','FUNEBRA™ · ORGANISATION · va0001');
+  const on=(t,event,fn)=>t.addEventListener(event,fn,{signal:host.signal});
   const style=make('style','',css);
-  let frame=0,dead=false,now=0,last=null,lastDraw=-1,elapsed=0,index=0,lang=0,modal=false,oldFocus=null;
+  let dead=false,now=0,last=null,lastDraw=-1,elapsed=0,index=0,lang=0,modal=false,oldFocus=null;
   let playing=!g.matchMedia('(prefers-reduced-motion: reduce)').matches,ended=false,wasPlaying=false;
-  let move=1,previous=null,form=script[0][1],tracker=null,observer,ro,toastTime=0;
-  let quiz,api,box,view,board,pane,headLabel,headTitle,signature,speaker,attribution,caption,gloss,countText,strip;
-  let sourceBtn,languageButton,download,restore,add,prev,playBtn,next,dialog,layer,notice,draft='',draftName=P,draftForm='heads';
+  let move=1,previous=null,form=script[0][1],tracker=null,ro,toastTime=0;
+  let quiz,box,view,board,pane,headLabel,headTitle,signature,speaker,attribution,caption,gloss,countText,strip;
+  let sourceBtn,languageButton,download,add,prev,playBtn,next,dialog,layer,notice,draft='',draftName=P,draftForm='heads';
   const tracks=[],dots=[],origins=[],traces=[],rings=[],statuses=[],dotsBySide=[[],[]];
   const get=n=>labels[n][lang], pad=n=>String(n).padStart(2,'0');
   const attr=(el,n,v)=>v===null?el.removeAttribute(n):el.setAttribute(n,v);
@@ -430,62 +414,21 @@
       svg('ellipse',{cx:0,cy:0,rx:6.4,ry:19,transform:'rotate('+15*i+')',fill:'none',stroke:i<6?'#edb36f':'#75d9cf','stroke-width':.85},mark);
     svg('circle',{r:2.4,fill:'#fff6de'},mark);
   }
-  function layout(){
-    if(dead)return;
-    const w=d.documentElement.clientWidth||g.innerWidth,h=g.innerHeight;
-    let x=0,y=0,width=w,height=h;
-    if(!reader){
-      // Find the largest usable area beside or below the existing control windows.
-      const panel=by('pControl')||by('steps')?.parentElement;
-      const avoid=[panel,by('objDef'),by('tool'),by('cntrForm1'),by('fnGeometryThemePanel'),by('g98-feed-va00')];
-      const rects=avoid.filter(e=>e&&e.isConnected&&g.getComputedStyle(e).visibility!=='hidden').map(e=>e.getBoundingClientRect())
-        .filter(r=>r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.left<w&&r.top<h)
-        .map(r=>({l:Math.max(0,r.left-8),r:Math.min(w,r.right+8),t:Math.max(0,r.top-8),b:Math.min(h,r.bottom+8)}));
-      const bottom=h-72, margin=10;
-      let best=-1;
-      for(const top of [margin,...rects.map(r=>r.b)]){
-        for(const low of [bottom,...rects.map(r=>Math.min(bottom,r.t))]){
-          if(low-top<362)continue;
-          const blocked=rects.filter(r=>r.b>top&&r.t<low).sort((a,b)=>a.l-b.l);
-          let l=margin;
-          for(const r of [...blocked,{l:w-margin,r:w}]){
-            const rw=r.l-l,rh=low-top;
-            if(rw>=410&&rh>=362){
-              const score=rw*rh*Math.min(1,rh*2.35/rw,rw/rh/1.1);
-              if(score>best){best=score;x=l;y=top;width=rw;height=rh}
-            }
-            l=Math.max(l,r.r);
-          }
-        }
-      }
-      if(best<0){
-        x=6;y=Math.max(254,...rects.map(r=>r.b));width=Math.max(300,w-12);height=Math.max(470,bottom-y);
-      }
-      const r=screen.getBoundingClientRect();x-=r.left;y-=r.top;
-    }
-    Object.assign(root.style,{left:px(x),top:px(y),width:px(width),height:px(height)});
-    fit();
-  }
   function fit(){
     if(!board||!view||dead)return;
     const s=Math.max(.02,Math.min(view.clientWidth/(view.clientWidth<600?910:1050),view.clientHeight/414));
     board.style.transform='translate(-50%,-50%) scale('+s+')';
   }
   function setUp(){
-    for(const s of snapshot){
-      const b=s.el;b.before(s.pos);b.removeAttribute('style');b.removeAttribute('title');b.removeAttribute('class');b.removeAttribute('hidden');
-      b.replaceChildren();b.setAttribute('aria-hidden','true');
-    }
     d.head.append(style);screen.append(root);
     box=make('div','ov-frame',null,root);
     const top=make('div','ov-top',null,box);
     const brand=make('div','ov-brand',null,top);logo(brand);make('span','','FUNEBRA™',brand);
-    const ident=make('div','ov-id','Geometry98  /  ',top);make('i','','va0001',ident);
+    const ident=make('div','ov-id','LS110600  /  ',top);make('i','','va0001',ident);
     const menu=make('div','ov-menu',null,top);
     sourceBtn=button('ov-source','BN103',menu,get(20));on(sourceBtn,'click',showSource);
-    languageButton=button('ov-lang','',menu);on(languageButton,'click',()=>{lang=1-lang;update(true);layout()});
+    languageButton=button('ov-lang','',menu);on(languageButton,'click',()=>{lang=1-lang;update(true);fit()});
     download=button('ov-save','',menu);on(download,'click',save);
-    if(!reader){restore=button('ov-back','',menu);on(restore,'click',destroy)}
     const heading=make('div','ov-head',null,box);
     headLabel=make('div','ov-eyebrow',null,heading);headTitle=make('h1','ov-h1',null,heading);
     view=make('div','ov-view',null,box);board=make('div','ov-board',null,view);
@@ -532,17 +475,10 @@
     bn[103].title='BN103 · iText · (−360, −280) · rgb(25,180,12)';pane.hidden=true;
     on(layer,'click',e=>{if(e.target===layer)closeDialog()});
     on(root,'keydown',keys);
-    if(reader)on(d,'keydown',e=>{if(!root.contains(e.target))keys(e)});
-    on(g,'resize',layout);
-    if(!reader){
-      observer=new MutationObserver(layout);
-      for(const e of [by('pControl'),by('objDef'),by('tool'),by('cntrForm1'),by('g98-feed-va00'),by('fnGeometryThemePanel')])
-        if(e)observer.observe(e,{attributes:true,attributeFilter:['style','hidden']});
-    }
+    if(d.activeElement===d.body)root.focus({preventScroll:true});
+    on(g,'resize',fit);
     if(typeof g.ResizeObserver==='function'){ro=new g.ResizeObserver(fit);ro.observe(view)}
-    on(d,'visibilitychange',()=>{last=null;if(d.hidden)stopFrame();else startFrame()});
-    on(g,'pagehide',e=>{if(!e.persisted)destroy()});
-    update(true);layout();draw(0);startFrame();
+    update(true);fit();draw(0);startFrame();
     if(local.length)message(lang?'Dine tilføjede linjer er med i slutningen.':'Your saved lines follow the original conversation.');
   }
   // The etched guides support the BN landmarks. The faces and the other
@@ -646,7 +582,7 @@
       hint(sourceBtn,get(20));languageButton.replaceChildren();
       make('span','',''+(lang?'DA':'EN'),languageButton);make('i','',lang?'/ EN':'/ DA',languageButton);
       hint(languageButton,lang?'Switch to English':'Skift til dansk');
-      labelled(download,'save',get(1));if(restore)labelled(restore,'exit',get(2));
+      labelled(download,'save',get(1));
       labelled(add,'plus',get(3));hint(prev,get(4));hint(next,get(6));
       tracks.length=0;strip.replaceChildren();
       for(let i=0;i<count();i++){
@@ -746,10 +682,9 @@
     lastDraw=now;sample=records;progress();
   }
   let sample=[];
-  function stopFrame(){if(frame)g.cancelAnimationFrame(frame);frame=0;last=null}
-  function startFrame(){if(!dead&&playing&&!frame&&!d.hidden&&!modal)frame=g.requestAnimationFrame(tick)}
+  function stopFrame(){host.stop();last=null}
+  function startFrame(){if(!dead&&playing&&!modal)host.play(tick)}
   function tick(stamp){
-    frame=0;if(!root.isConnected){destroy();return}
     if(dead||!playing||modal)return;
     if(last===null)last=stamp;
     const dt=Math.max(0,Math.min(120,stamp-last));last=stamp;
@@ -757,10 +692,9 @@
     const limit=sizeFor(getLine(index));
     if(elapsed>=limit){
       if(index+1<count())jump(index+1,true);
-      else if(!reader){jump(0,true)}else{elapsed=limit;ended=true;draw(0);pause();return}
+      else{elapsed=limit;ended=true;draw(0);pause();return}
     }
     if(now-lastDraw>=1000/30-1)draw(now-lastDraw);
-    startFrame();
   }
   function jump(i,auto){
     if(dead||!Number.isInteger(i)||i<0||i>=count())return false;
@@ -852,20 +786,15 @@
   }
   function destroy(){
     if(dead)return;
-    dead=true;playing=false;stopFrame();controller.abort();observer?.disconnect();ro?.disconnect();g.clearTimeout(toastTime);
-    for(const s of snapshot){
-      if(!s.pos.parentNode)continue;
-      s.el.replaceChildren(...s.children);
-      attr(s.el,'class',s.cls);attr(s.el,'style',s.style);attr(s.el,'title',s.title);attr(s.el,'aria-hidden',s.aria);attr(s.el,'lang',s.lang);attr(s.el,'hidden',s.hidden);
-      s.pos.replaceWith(s.el);
-    }
-    root.remove();style.remove();if(g[K]===api)delete g[K];
+    dead=true;playing=false;stopFrame();ro?.disconnect();g.clearTimeout(toastTime);
+    root.remove();style.remove();
   }
-  api=Object.freeze({file:FILE,version:'va0001',source,seek,pause,resume,add:appendLine,exportSource,destroy,
+  try{setUp()}catch(err){destroy();throw err}
+  return Object.freeze({file:FILE,version:'va0001',source,seek,pause,resume,add:appendLine,exportSource,destroy,
+    paint(){draw(0)},
     get state(){return {line:index+1,of:count(),form,language:lang?'da':'en',playing,ended,elapsed,artPoints:sample.length,source:103,
         smiles:sample.filter(x=>x.glyph==='☻').length}},
     get points(){return sample.map(p=>({...p}))},
     get dialogue(){return Array.from({length:count()},(_,i)=>getLine(i).slice())}
   });
-  try{g[K]=api;setUp()}catch(err){destroy();throw err}
-})(window,[]);
+});

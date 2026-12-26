@@ -71,8 +71,11 @@
     Object.freeze({ slot: 4, action: "enter", target: "BN-BIO-TECH", label: "boundary" }),
     Object.freeze({ slot: 5, action: "enter", target: "BN-LIFE-DEATH", label: "axis" }),
     Object.freeze({ slot: 6, action: "enter", target: "BN-QUEST-EXISTENCE", label: "purpose" }),
-    Object.freeze({ slot: 7, action: "enter", target: "BN-ORGANISATION", label: "organisation" }),
-    Object.freeze({ slot: 8, action: "end", target: null, label: "end" })
+    ...src.chapterIds.map(function (id, index) {
+      return Object.freeze({ slot: 7 + index, action: "enter", target: id,
+        label: id.slice(3).toLowerCase() });
+    }),
+    Object.freeze({ slot: 7 + src.chapterIds.length, action: "end", target: null, label: "end" })
   ]);
 
   function protocolOf(slot) {
@@ -114,8 +117,9 @@
     launchSlot: 2
   };
 
-  // Install stepo as protocol if the engine array exists or can be created.
+  // The engine keeps its original author tape. Only the map installs this projection.
   function installProtocol() {
+    if (root.document?.getElementById("pScreen")) return root.stepo;
     const tape = PROTOCOL.map(function (p) {
       return p;
     });

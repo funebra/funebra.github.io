@@ -6,9 +6,9 @@
   <meta charset="utf-8" />
   <title>The Book of the Seed of Knowledge — EyE(i) Reborn</title>
   <meta name="description" content="LS110600 now open. Source → Relation → Pose → Projection. Begin with Neuron Hunters — The Quest for Existence." />
-  <link rel="canonical" href="https://funebra.github.io/old-days/LS110600/og.html" />
+  <link rel="canonical" href="https://funebra.github.io/old-days/LS110600/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://funebra.github.io/old-days/LS110600/og.html" />
+  <meta property="og:url" content="https://funebra.github.io/old-days/LS110600/" />
   <meta property="og:title" content="The Book of the Seed of Knowledge — EyE(i) Reborn" />
   <meta property="og:description" content="LS110600 now open. Begin with Neuron Hunters — The Quest for Existence." />
   <meta property="og:image" content="https://funebra.github.io/old-days/LS110600/images/LS110600_introOG.jpg" />
@@ -61,7 +61,7 @@
     #btnCancel { background:#ef4444; color:#fff; display:none }
 
     /* Forum/console‑style UI (kept from your theme) */
-    div,page01, page02, page03, page04{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    div:where(:not(#pScreen *)),page01, page02, page03, page04{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
     .wrap{max-width:980px;margin:40px auto;padding:0 16px}
     header{margin-bottom:24px}
     header h1{margin:0 0 8px;font-size:26px;letter-spacing:.2px}
@@ -93,11 +93,12 @@
     /* Legacy panels remain hidden unless toggled */
     [data-export-ignore] { user-select: none; }
   </style>
+  <link rel="stylesheet" href="./chapters.css?v=ls110600-native-1">
 
   
   <script src="./dec-quad.js"></script>
   <script src="./decode-encode.js"></script>
-  <script src="./script.module.js" type="module"></script>
+  <script src="./script.module.js?v=ls110600-native-1" type="module"></script>
   <!-- Legacy libs (HTTPS only). If some are unused, feel free to remove. -->
   <script src="https://plabs.at.ua/game/aftermath.1.6.4/tool-2022-11-22-13-03-Tir.js" defer></script>
   <script src="https://plabs.at.ua/res/math.js" defer></script>
@@ -131,7 +132,7 @@
 
 </head>
 
-<body onload='eval(oDef.value);stpEnd.value=0;mvx();'>
+<body>
   <!-- Background canvas -->
   <canvas id="funebraCanvas" aria-hidden="true"></canvas>
 
@@ -277,9 +278,10 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.15)';
       ctx.lineWidth = 2;
       ctx.stroke();
-      requestAnimationFrame(tick);
     }
-    tick();
+    // LS110600 also supplies the frame clock to its registered constructions.
+    if (window.LS110600) window.LS110600.background(tick);
+    else tick();
   </script>
 
   <!-- ===== Legacy UI cluster (kept, but with safer defaults) ===== -->
@@ -314,6 +316,11 @@
     <br>
     <input type='text' id='dta' value='2048' style='width:40px;background:url(https://plabs.at.ua/bluetooth/trans/still/green.png);'>
   </div>
+
+  <nav id="stepo-nav-bar" data-export-ignore aria-label="LS110600"></nav>
+  <main id="pScreen" aria-label="LS110600 pScreen">
+    <span id="astory1"></span>
+  </main>
 
   <div id='pl80' style='position:absolute;background:lightblue;visibility:hidden;width:200px;height:160px;z-index:2;'></div>
 
@@ -831,6 +838,7 @@ function pauseAudio() {
 let animTimer = null;
 
 function animate(){
+  if(window.LS110600?.active) return LS110600.scene?.resume();
   const step = Number(steps.value) || 1;
   const max  = Math.floor(Number(stpEnd.value));
   iu++;
@@ -853,6 +861,7 @@ function animate(){
 }
 
 function stopAnimate(){
+  window.LS110600?.scene?.pause();
   if(animTimer){
     clearTimeout(animTimer);
     animTimer = null;
@@ -955,18 +964,21 @@ function stopAnimate(){
     function osc1(){ if(ca === 359){ if(cb > 1) cb -= 1; cz = cb; } if(cb === 1){ cb = 360; ca = 1; }setTimeout(osc1,100);} osc1();
     let bod = '';
     let ofcircle = 0;
-    function printit(){
-      try{ pTool1 && pTool1(); }catch(_){}
-      if(h < 1024){
-        h = h + 1; status = h;
+    // Shared address allocator for printit(), initsobj() and v chapters.
+    function bnPoint(n){
+        const id = 'bn' + n;
+        const existing = document.getElementById(id);
+        if(existing) return existing;
         const ojy = document.createElement(oi);
         ojy.style.position = 'absolute';
-        ojy.id = 'bn'+h;
+        ojy.id = id;
         ojy.onclick = function() {
+          if(window.LS110600?.active) return;
           mPosition.value = (this.id.match(/\d+$/) || [""])[0];
           try{ oDef.innerText = (window['bn'+this.id.substring(2)]||{}).innerHTML || ''; }catch(_){ }
         };
         ojy.onmouseover = function() {
+          if(window.LS110600?.active) return;
           const abou = document.createElement("div");
           abou.style.position = "absolute";
           abou.id=this.id+"abou";
@@ -980,7 +992,14 @@ function stopAnimate(){
           };
         };
         ojy.style.cursor='pointer';
-        document.body.appendChild(ojy);
+        document.getElementById('pScreen').appendChild(ojy);
+        return ojy;
+    }
+    function printit(){
+      try{ pTool1 && pTool1(); }catch(_){}
+      if(h < 1024){
+        h = h + 1; status = h;
+        bnPoint(h);
         if(h == 20){
           bod += "<div id='pcontrol' style='background:url(https://plabs.at.ua/bluetooth/trans/still/block_0_0_0.jpg);width:410px;color:black;'><input type='button' value='PaintV..X' onClick='mvx()'><b id='oo'></b>"+
           "<input id='steps' value='3' type='text' style='width:30px;'><b style='background-color:silver;cursor:pointer;' onClick='tul("+'stepper'+")'>:  o  </b><input id='eLoop' type='checkbox' checked='false'><br>"+
@@ -1001,6 +1020,8 @@ function stopAnimate(){
     let isIndex = []; let ob = 0; let isId = 0; let u = 0; let iu = 600; let zx = 0;
 
     function mvx(){
+      if(window.LS110600?.active) return LS110600.scene?.paint();
+      if(window.LS110600?.isStory()) return;
       if(eLoop.checked === true && Number(steps.value) >= 0 ){ status = x; }
       const stepVal = Number(steps.value)||1;
       const endVal  = (Number(stpEnd.value)||0) / stepVal;
@@ -1053,6 +1074,7 @@ function stopAnimate(){
     function execon(){ if(gta > 0){ gta = gta-1; try{ eval(oDef.value); }catch(_){ } setTimeout(execon, Number(dta.value)||0); } else { gta = 360; } }
 
     function cleanup(){
+      if(window.LS110600?.active) return LS110600.leave();
       for(let _o = Number(steps.value)||1; _o<Math.floor(Number(stpEnd.value)); _o+= (Number(steps.value)||1)){
         const n = document.getElementById(shape.value+_o);
         if(n) n.innerHTML='';
@@ -1061,6 +1083,8 @@ function stopAnimate(){
 
     function initsobj(shape){
       for(let _o = Number(steps.value)||1; _o<Math.floor(Number(stpEnd.value)); _o+= (Number(steps.value)||1)){
+        if (shape === 'bn') { bnPoint(_o); continue; }
+        if (shape === "astory" && document.getElementById(shape+_o)) continue;
         const nodo = document.createElement("span");
         nodo.style.position = "absolute";
         nodo.id = shape+_o;
@@ -1082,7 +1106,7 @@ function stopAnimate(){
           };
         };
         nodo.style.cursor='pointer';
-        document.body.appendChild(nodo);
+        (shape === 'astory' ? document.getElementById('pScreen') : document.body).appendChild(nodo);
       }
     }
 
@@ -1117,6 +1141,13 @@ function stopAnimate(){
   </script>
 
   <script src="https://plabs.at.ua/res/partner/download.js" defer></script>
+
+  <!-- Build the original controls once, then route the addressed construction.
+       Chapter selection does not replace the text in the definition editor. -->
+  <script>eval(oDef.value); stpEnd.value = 0;</script>
+  <script src="./book-registry.js?v=ls110600-native-1"></script>
+  <script src="./book-construction.js?v=ls110600-native-1"></script>
+  <script src="./stepo-gateway.js?v=ls110600-native-1"></script>
 
   <!-- PNG Exporter (unchanged, with minor guards) -->
   <script type="module">
