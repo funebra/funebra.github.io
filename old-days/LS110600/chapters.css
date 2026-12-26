@@ -1,4 +1,7 @@
 /* LS110600 keeps its original control panel beside the shared pScreen. */
+/* Closed legacy panels keep their visibility toggles without reserving space. */
+:is(#tool,#cntrForm1,#objDef,#pl80,#page01,#page02,#page03,#page04):is([style*="visibility:hidden"],[style*="visibility: hidden"]){display:none}
+#funebraCanvas{width:100%;height:100%}
 #pcontrol{max-width:100%;position:relative;z-index:1}
 #pcontrol input[type=text]{max-width:calc(100% - 76px)}
 #stepo-nav-bar {
@@ -24,7 +27,7 @@
 #stepo-nav-bar .v-link small{display:block;color:#9be0d9;font:12px/1.6 ui-monospace,monospace;margin-top:3px}
 #pScreen {position:absolute;left:426px;top:12px;right:12px;min-height:calc(100dvh - 84px)}
 #pScreen[data-chapter] {height:max(510px,calc(100dvh - 84px));margin-bottom:72px}
-#pScreen [role=status]:only-of-type {font:14px/1.5 system-ui,sans-serif}
+#pScreen > p[role=status] {font:14px/1.5 system-ui,sans-serif}
 #pScreen > #astory1:not([hidden]) {display:block;width:fit-content;max-width:100%;margin:12px auto 84px}
 #astory1 iframe {max-width:100%;border:0}
 #astory1 .funebra-project {max-width:42rem;color:#efeada;font:16px/1.5 Georgia,serif;padding:1rem}
@@ -33,6 +36,7 @@
 #astory1 .formula {font:14px/1.35 ui-monospace,monospace;color:#a1e1dc}
 #astory1 footer {font-size:14px}
 #page01,#page02,#page03,#page04 {z-index:950}
+#page02 > b,#page03 > b,#page04 > b {z-index:950}
 @media (max-width:880px) {
   #pScreen {position:relative;inset:auto;min-height:0;margin:8px 0 72px}
   #pScreen[data-chapter] {height:max(530px,calc(100dvh - 84px))}
